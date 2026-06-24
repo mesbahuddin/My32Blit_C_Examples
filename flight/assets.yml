@@ -1,0 +1,7 @@
+assets.c:
+  assets/flight.png:
+    name: packed_data
+    packed: false
+  assets/water.png:
+    name: water_packed_data
+    packed: false

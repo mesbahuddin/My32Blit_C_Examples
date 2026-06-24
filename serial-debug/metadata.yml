@@ -1,0 +1,5 @@
+id: serial-debug
+title: Serial Debug
+description: Serial debug output test via blit_debugf
+version: 1.0.0
+author: 32Blit

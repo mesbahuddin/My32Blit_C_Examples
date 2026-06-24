@@ -1,0 +1,5 @@
+font_asset.c:
+  assets/numbers.png:
+    name: asset_custom_font
+    type: font
+    height: 13

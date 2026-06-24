@@ -1,0 +1,4 @@
+assets.c:
+  assets/dingbads.png:
+    name: asset_dingbads
+    packed: false

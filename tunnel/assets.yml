@@ -1,0 +1,7 @@
+assets.c:
+  assets/tunnel.png:
+    name: packed_data
+    packed: false
+  assets/ship.png:
+    name: packed_data_ship
+    packed: false
