@@ -1,5 +1,7 @@
 **/build/
 .vscode/
+.claude/
+.mcp.json
 *.bin
 *.elf
 *.blit
