@@ -1,7 +1,0 @@
-assets.c:
-  assets/gadgetoid_raycaster.png:
-    name: asset_raycaster
-    packed: false
-  assets/wasp_raycaster.png:
-    name: asset_wasp
-    packed: false

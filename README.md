@@ -1,88 +1,36 @@
-# 32Blit C Examples
+# 32Blit C Examples (Atlas OS Suite)
 
-This repository contains faithful C ports of the official 32Blit SDK examples. They serve to demonstrate how to use the C engine API for graphics, audio, input, and more.
+A concise, self-contained **8-example showcase suite** covering 100% of the **32Blit / Atlas OS C SDK** — consolidated from the original 33 ports (which remain preserved at git tag **`v-legacy-33-examples`**).
 
-## Status
-
-| Example | Status | Description |
-|---------|--------|-------------|
-| **doom-fire** | Complete | Procedural fire effect |
-| **rotozoom** | Complete | Per-pixel rotozoom |
-| **audio-test** | Complete | 5-track sequencer and visualization |
-| **timer-test** | Complete | Timer callback demo |
-| **tween-test** | Complete | Bouncing circle with color tween |
-| **tween-demo** | Complete | Multiple tween types demo |
-| **piano** | Complete | Piano keyboard with button input |
-| **particle** | Complete | Particle system demo (Smoke, Spark, Rain) |
-| **tilt** | Complete | Accelerometer "sand" demo |
-| **waveform-demo** | Complete | Visualizes and plays audio waveforms |
-| **logo** | Complete | 3D rotating particle logo |
-| **fizzlefade** | Complete | Screen fade effect |
-| **audio-wave** | Complete | Audio buffer callback demo (breaking glass) |
-| **matrix-test** | Complete | Matrix 3x3 transformation demo |
-| **metadata-test** | Complete | Metadata reading test |
-| **saves** | Complete | Persistent SD card storage demo |
-| **sprite-test** | Complete | Sprite sheet rendering demo |
-| **text** | Complete | Custom TTF font and alignment demo |
-| **palette-cycle** | Complete | Dynamic palette manipulation (torch animation) |
-| **palette-swap** | Complete | Multiple palette switching demo |
-| **tilemap-test** | Complete | Advanced tilemaps with scanline effects |
-| **geometry** | Complete | Full Asteroids-style game with polygon splitting |
-| **platformer** | Complete | Full platformer with dynamic lighting and physics |
-| **shmup** | Complete | Side-scrolling space shooter demo |
-| **flight** | Complete | Mode7 pseudo-3D flight simulator |
-| **raycaster** | Complete | Wolfenstein-style 3D engine with sprites |
-| **voxel** | Complete | Comanche-style voxel terrain renderer |
-| **tunnel** | Complete | Classic demoscene tunnel effect |
+All examples share a single `common/syscalls.c` and `common/example_ui.h` and build cleanly against **`My32Blit_AtlasOs/kernel/src`** with zero external asset bloat.
 
 ---
 
-## 🛠️ How to Rebuild the Examples
+## The 8 Examples (Learning Order)
 
-These examples must be compiled using the `arm-none-eabi-gcc` toolchain, pointing to the custom CMake toolchain file provided by the `My32Blit_C` SDK.
+| # | Example | Replaces (Legacy 33) | SDK Features Covered |
+| --- | --- | --- | --- |
+| **01** | `01_graphics_lab/` | `sprite-test`, `text`, `palette-cycle`, `palette-swap`, `matrix-test`, `jpeg` | Primitives, alpha blending, clipping, sprite transforms, `3×3` matrices, dynamic palette cycling/swapping, bitmap fonts & alignment |
+| **02** | `02_tilemap_worlds/` | `tilemap-test`, `scrolly-tile`, `flight` | `blit_tilemap_t` scrolling, scanline wave transform callbacks, and Mode-7 pseudo-3D perspective flight |
+| **03** | `03_effects_3d/` | `doom-fire`, `rotozoom`, `fizzlefade`, `particle`, `logo`, `tunnel`, `voxel`, `raycaster` | 3D particle projection, Doom fire, LFSR fizzlefade, rotozoom, polar tunnel, particle physics, voxel terrain, and DDA 3D raycaster |
+| **04** | `04_audio_studio/` | `audio-test`, `waveform-demo`, `piano`, `audio-wave`, `mp3` | All 5 synth waveforms, ADSR, LPF, playable mini piano, 4-track step sequencer, and custom PCM `wave_buffer_callback` |
+| **05** | `05_motion_and_input/` | `timer-test`, `tween-test`, `tween-demo`, `tilt` | `blit_timer_t` callbacks, all 5 `blit_tween_t` easing curves, D-pad/joystick, accelerometer tilt sand physics, and haptics |
+| **06** | `06_system_and_storage/` | `saves`, `metadata-test`, `profiler-test`, `serial-debug` | Persistent SD saves (`blit_save_data`/`load_data`/`remove_save`), FPS & heap diagnostics, and serial logging |
+| **07** | `07_arcade_action/` | `geometry`, `shmup` | Playable Vector Asteroids & Side-Scrolling Shmup with polygon/circle collisions, synth SFX, and saved high scores |
+| **08** | `08_platformer_game/` | `platformer` | Complete 2D platformer game template with tilemap physics, coyote-time jumping, patrolling enemies, dynamic torch glow, coins & saves |
 
-### Option A: Build All Examples (Windows Batch Script)
+Use **`X` / `Y`** inside any multi-mode lab to switch between scenes.
 
-The easiest way to build all examples on Windows is to run the batch script at the root of the examples directory:
+---
+
+## Building All 8 Examples
 
 ```powershell
-.\build_all.bat
+# Build all 8 .blit packages against ../My32Blit_AtlasOs/kernel/src
+python scripts/build_examples.py
+
+# Or build a single example
+python scripts/build_examples.py --only 03_effects_3d
 ```
-This script will configure, build, and package all 32 games sequentially, outputting success/failure logs at the end.
 
-### Option B: Build a Single Example Manually
-
-If you only want to build a single game (e.g. `logo`):
-
-#### Using PowerShell (Windows)
-
-1. Open a terminal in the specific example's directory (e.g. `logo/`).
-2. Create and enter a build folder:
-   ```powershell
-   mkdir build
-   cd build
-   ```
-3. Configure CMake using Ninja and the firmware's toolchain file:
-   ```powershell
-   cmake .. -G Ninja -DCMAKE_TOOLCHAIN_FILE=../../My32Blit_C/cmake/toolchains/gcc-arm-none-eabi.cmake
-   ```
-4. Build the `.blit` files:
-   ```powershell
-   ninja
-   ```
-
----
-
-## 💾 How to Transfer to your 32Blit
-
-Once the build is complete, you can use the provided Python helper script to automatically copy the compiled games to your SD card.
-
-1. Connect your 32Blit to your computer in **USB Mass Storage (MSC)** mode, or insert your MicroSD card into an adapter.
-2. Open a terminal in the `My32Blit_C_Examples` folder.
-3. Run the helper script:
-   ```bash
-   python copy_to_sd.py
-   ```
-4. Enter the drive letter of your SD card when prompted (e.g., `E`, `F`, `D`).
-
-The script will automatically scan the project directories for all generated `.blit` files and place them in the `/games/` folder on your SD card.
+Compiled `.blit` packages are written to `build/<example>/<example>.blit`. Copy any `.blit` to `/games/` on your 32Blit microSD card to run it from the Atlas OS Launcher.

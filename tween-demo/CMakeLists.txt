@@ -1,7 +1,0 @@
-cmake_minimum_required(VERSION 3.22)
-project(tween-demo C ASM)
-include("${CMAKE_CURRENT_SOURCE_DIR}/../../My32Blit_C/cmake/32blit-sdk.cmake")
-blit_executable(${PROJECT_NAME}
-    "tween-demo.c;syscalls.c"
-    "${CMAKE_CURRENT_SOURCE_DIR}/metadata.yml"
-)

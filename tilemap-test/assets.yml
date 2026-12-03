@@ -1,6 +1,0 @@
-assets.c:
-  assets/s4m_ur4i-platformer.png:
-    name: asset_platformer
-    packed: false
-  assets/tilemap-test.tmx:
-    name: asset_tilemap

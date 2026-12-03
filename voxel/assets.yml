@@ -1,4 +1,0 @@
-assets.c:
-  assets/demo.map:
-    name: demo_map
-    type: raw

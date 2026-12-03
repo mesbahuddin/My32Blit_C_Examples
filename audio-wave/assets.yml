@@ -1,4 +1,0 @@
-assets.c:
-  assets/glass.bin:
-    name: glass_wav
-    type: raw
