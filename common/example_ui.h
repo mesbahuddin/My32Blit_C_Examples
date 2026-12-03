@@ -9,19 +9,10 @@
 #include <stdio.h>
 
 static inline bool ex_held(uint32_t b) {
-    return (blit_input.buttons.state & b) != 0;
-}
-static inline blit_pen_t blit_pen_rgb(uint8_t r, uint8_t g, uint8_t b) {
-    return (blit_pen_t){r, g, b, 255};
-}
-static inline blit_pen_t blit_pen_rgba(uint8_t r, uint8_t g, uint8_t b, uint8_t a) {
-    return (blit_pen_t){r, g, b, a};
+    return blit_buttons_held(b);
 }
 static inline void ex_draw_rect(blit_rect_t r) {
-    blit_surface_fill_rect(&blit_fb, blit_rect_init(r.x, r.y, r.w, 1));
-    blit_surface_fill_rect(&blit_fb, blit_rect_init(r.x, r.y + r.h - 1, r.w, 1));
-    blit_surface_fill_rect(&blit_fb, blit_rect_init(r.x, r.y, 1, r.h));
-    blit_surface_fill_rect(&blit_fb, blit_rect_init(r.x + r.w - 1, r.y, 1, r.h));
+    blit_surface_rect(&blit_fb, r);
 }
 
 static inline void ex_draw_header(const char *title, const char *mode_name, int idx, int count) {

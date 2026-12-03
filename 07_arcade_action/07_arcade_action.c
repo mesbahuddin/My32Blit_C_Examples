@@ -1,5 +1,7 @@
 /* 07_arcade_action: Playable Vector Asteroids + Side-Scrolling Shmup with Synth SFX. */
 #include "engine/engine.h"
+#include "engine/game_helpers.h"
+#include "engine/audio/sfx.h"
 #include "example_ui.h"
 #include <math.h>
 #include <stdio.h>
@@ -12,13 +14,6 @@ static float sx = 80.0f, sy = 60.0f, svx = 0.0f, svy = 0.0f, sang = -1.57f;
 static ent_t bullets[16], foes[12];
 static uint32_t score = 0, hi_score = 0;
 static uint32_t last_fire = 0;
-
-static void sfx(uint8_t wf, uint16_t hz, uint16_t dec) {
-    blit_audio_channel_t *c = &blit_channels[0];
-    c->waveforms = wf; c->frequency = hz; c->volume = 0x8000;
-    c->attack_ms = 2; c->decay_ms = dec; c->sustain = 0; c->release_ms = 10;
-    blit_audio_channel_trigger_attack(c);
-}
 
 static void reset_mode(int m) {
     memset(bullets, 0, sizeof(bullets));
@@ -59,7 +54,7 @@ static void spawn_bullet(float x, float y, float vx, float vy) {
     for (int i = 0; i < 16; ++i) {
         if (!bullets[i].alive) {
             bullets[i] = (ent_t){x, y, vx, vy, 1.5f, 1};
-            sfx(BLIT_WAVEFORM_SQUARE, 880, 45);
+            blit_sfx_play(BLIT_SFX_LASER, 880, 0x8000);
             return;
         }
     }
@@ -120,12 +115,12 @@ int update(uint32_t time) {
         /* Bullet collisions */
         for (int b = 0; b < 16; ++b) {
             if (!bullets[b].alive) continue;
-            float dx = bullets[b].x - foes[f].x, dy = bullets[b].y - foes[f].y;
-            if (dx * dx + dy * dy < (foes[f].r + 2.0f) * (foes[f].r + 2.0f)) {
+            if (blit_circle_overlap(bullets[b].x, bullets[b].y, bullets[b].r,
+                                    foes[f].x, foes[f].y, foes[f].r + 0.5f)) {
                 bullets[b].alive = 0;
                 score += 100;
                 if (score > hi_score) { hi_score = score; blit_save_data(&hi_score, sizeof(hi_score), 0); }
-                sfx(BLIT_WAVEFORM_NOISE, 220, 90);
+                blit_sfx_play(BLIT_SFX_EXPLODE, 220, 0x8000);
                 if (mode == 0 && foes[f].r > 5.0f) {
                     foes[f].r = 4.5f;
                     foes[f].vx = -foes[f].vy;
